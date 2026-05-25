@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Special For You Madam Ji❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff5f9e,#ff7eb3,#ffb38a);
+    position:relative;
+}
+
+/* Floating Hearts */
+
+.hearts{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:0;
+}
+
+.hearts span{
+    position:absolute;
+    bottom:-100px;
+    color:white;
+    animation:float linear infinite;
+    opacity:0.7;
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0) scale(0.5);
+        opacity:0;
+    }
+
+    50%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-120vh) scale(1.2);
+        opacity:0;
+    }
+
+}
+
+/* Main Card */
+
+.card{
+    width:92%;
+    max-width:380px;
+    padding:30px 22px;
+    border-radius:28px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.3);
+    text-align:center;
+    z-index:2;
+    box-shadow:0 10px 40px rgba(0,0,0,0.2);
+    animation:pop 0.7s ease;
+    position:relative;
+}
+
+@keyframes pop{
+
+    from{
+        transform:scale(0.7);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+
+}
+
+h1{
+    color:white;
+    font-size:30px;
+    margin-bottom:12px;
+}
+
+.subtitle{
+    color:white;
+    font-size:18px;
+    line-height:28px;
+    margin-bottom:35px;
+}
+
+/* Buttons Area */
+
+.buttons{
+    position:relative;
+    width:100%;
+    height:180px;
+}
+
+/* Buttons */
+
+button{
+    border:none;
+    outline:none;
+    padding:14px 30px;
+    font-size:17px;
+    border-radius:15px;
+    cursor:pointer;
+    transition:0.25s ease;
+    font-weight:bold;
+}
+
+/* YES */
+
+#yesBtn{
+    background:white;
+    color:#ff2f75;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+#yesBtn:hover{
+    transform:scale(1.08);
+}
+
+/* NO */
+
+#noBtn{
+    position:absolute;
+    top:70px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#ff2f75;
+    color:white;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Message */
+
+.message{
+    margin-top:10px;
+    min-height:30px;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+}
+
+/* Footer */
+
+.credit{
+    margin-top:15px;
+    color:white;
+    opacity:0.8;
+    font-size:14px;
+}
+
+/* Mobile */
+
+@media(max-width:480px){
+
+    h1{
+        font-size:26px;
+    }
+
+    .subtitle{
+        font-size:17px;
+    }
+
+    button{
+        padding:13px 24px;
+        font-size:16px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Floating Hearts -->
+
+<div class="hearts"></div>
+
+<!-- Card -->
+
+<div class="card">
+
+    <h1>❤️ Hey Beautiful ❤️</h1>
+
+    <div class="subtitle">
+    Kya Aap Mujhe like krte ho Madam ji? 💖
+    </div>
+
+    <div class="buttons">
+
+        <button id="yesBtn">
+            YES 💕
+        </button>
+
+        <button id="noBtn">
+            NO 😭
+        </button>
+
+    </div>
+
+    <div class="message" id="message"></div>
+
+    <div class="credit">
+        Made By Jahangir Developer  ❤️
+    </div>
+
+</div>
+
+<script>
+
+/* Elements */
+
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+const card = document.querySelector(".card");
+
+/* Messages */
+
+let count = 0;
+
+const msgs = [
+
+
+    "Acha soch lo dobara 😢",
+
+    "Please NO mat bolo 😭",
+
+    
+
+];
+
+/* First 3 Clicks */
+
+noBtn.addEventListener("click", ()=>{
+
+    if(count < 3){
+
+        message.innerText = msgs[count];
+
+        count++;
+
+    }
+
+});
+
+/* Move Button More */
+
+/* Move Button More Distance */
+
+function moveButton(){
+
+    if(count >= 3){
+
+        const cardWidth = card.clientWidth;
+        const cardHeight = card.clientHeight;
+
+        const btnWidth = noBtn.offsetWidth;
+        const btnHeight = noBtn.offsetHeight;
+
+        /* Zyada Distance */
+
+        const maxX = cardWidth - btnWidth - 5;
+        const maxY = cardHeight - btnHeight - 5;
+
+        const randomX = Math.random() * maxX;
+        const randomY = Math.random() * maxY;
+
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+
+        noBtn.style.transform = "none";
+
+        noBtn.style.transition = "0.12s ease";
+
+    }
+
+}
+
+/* Desktop */
+
+noBtn.addEventListener("mouseover", moveButton);
+
+/* Mobile */
+
+noBtn.addEventListener("touchstart", moveButton);
+
+/* YES CLICK */
+
+yesBtn.addEventListener("click", ()=>{
+
+    document.body.innerHTML = `
+
+    <div style="
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    background:linear-gradient(135deg,#ff5f9e,#ff7eb3,#ffb38a);
+    color:white;
+    padding:20px;
+    ">
+
+        <h1 style="
+        font-size:50px;
+        margin-bottom:15px;
+        ">
+            THANKS MADAM JI ❤️
+        </h1>
+
+        <p style="
+        font-size:24px;
+        line-height:38px;
+        ">
+            Mere Hote Hue No Nhi Bool Skte :) 💖
+        </p>
+
+    </div>
+
+    `;
+
+});
+
+/* Floating Hearts */
+
+const hearts = document.querySelector(".hearts");
+
+for(let i = 0; i < 40; i++){
+
+    const heart = document.createElement("span");
+
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "%";
+
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+
+    heart.style.animationDuration = (Math.random() * 6 + 5) + "s";
+
+    heart.style.animationDelay = Math.random() * 5 + "s";
+
+    hearts.appendChild(heart);
+
+}
+
+</script>
+
+</body>
+</html>
